@@ -62,7 +62,7 @@ func (q *Queries) CompareAndSwapProjectContext(ctx context.Context, arg CompareA
 const compareAndSwapWorkspaceContext = `-- name: CompareAndSwapWorkspaceContext :one
 UPDATE workspace SET context = $1::text, updated_at = now()
 WHERE id = $2::uuid AND COALESCE(context, '') = $3::text
-RETURNING id, name, slug, description, settings, created_at, updated_at, context, repos, issue_prefix, issue_counter, avatar_url, attribution_fail_closed
+RETURNING id, name, slug, description, settings, created_at, updated_at, context, repos, issue_prefix, issue_counter, avatar_url, attribution_fail_closed, deletion_pending_at
 `
 
 type CompareAndSwapWorkspaceContextParams struct {
@@ -88,6 +88,7 @@ func (q *Queries) CompareAndSwapWorkspaceContext(ctx context.Context, arg Compar
 		&i.IssueCounter,
 		&i.AvatarUrl,
 		&i.AttributionFailClosed,
+		&i.DeletionPendingAt,
 	)
 	return i, err
 }
