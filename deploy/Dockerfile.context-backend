@@ -1,5 +1,5 @@
-# Build server/bin/server and server/bin/migrate from the merged careli/v0.13.0 branch first.
-FROM ghcr.io/multica-ai/multica-backend:v0.13.0
+# Build server/bin/server and server/bin/migrate from the merged careli/v0.14.1 branch first.
+FROM ghcr.io/multica-ai/multica-backend:v0.14.1
 ARG COMMIT
 LABEL org.opencontainers.image.revision=$COMMIT
 COPY server/bin/server /app/server
