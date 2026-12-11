@@ -457,12 +457,12 @@ export function NotificationsTab() {
             />
           </SettingsRow>
           {(data?.delivery_status?.email?.failed_count ?? 0) > 0 && (
-            <p role="status" className="border-t py-3 text-xs text-destructive">
+            <p role="status" className="border-t py-3 text-caption text-destructive">
               {t(($) => $.notifications.delivery.delivery_failed)}
             </p>
           )}
           <div className="space-y-2 border-t py-3">
-            <label htmlFor="notification-email" className="text-sm font-medium">
+            <label htmlFor="notification-email" className="text-label font-medium">
               {t(($) => $.notifications.delivery.email_address)}
             </label>
             <Input
@@ -496,7 +496,7 @@ export function NotificationsTab() {
             />
           </SettingsRow>
           {(data?.delivery_status?.telegram?.failed_count ?? 0) > 0 && (
-            <p role="status" className="border-t py-3 text-xs text-destructive">
+            <p role="status" className="border-t py-3 text-caption text-destructive">
               {t(($) => $.notifications.delivery.delivery_failed)}
             </p>
           )}
@@ -529,8 +529,8 @@ export function NotificationsTab() {
             </Select>
           </SettingsRow>
           <div className="border-t pt-3">
-            <p className="mb-2 text-sm font-medium">{t(($) => $.notifications.delivery.events.title)}</p>
-            <p className="mb-2 text-xs text-muted-foreground">{t(($) => $.notifications.delivery.events.description)}</p>
+            <p className="mb-2 text-label font-medium">{t(($) => $.notifications.delivery.events.title)}</p>
+            <p className="mb-2 text-caption text-muted-foreground">{t(($) => $.notifications.delivery.events.description)}</p>
           </div>
           {CHANNEL_EVENT_KEYS.map((key: ChannelEventKey) => {
             const eventKey = key.replace("channel_event_", "") as
@@ -663,7 +663,7 @@ export function NotificationsTab() {
             </Select>
           </SettingsRow>
           <div className="space-y-2 border-t py-3">
-            <label htmlFor="daily-report-instructions" className="text-sm font-medium">
+            <label htmlFor="daily-report-instructions" className="text-label font-medium">
               {t(($) => $.notifications.daily_report.instructions)}
             </label>
             <Textarea
