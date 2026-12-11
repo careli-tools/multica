@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useWorkspaceId } from "@multica/core/hooks";
 import { useWorkspacePaths } from "@multica/core/paths";
@@ -27,7 +27,8 @@ import type {
 import { Badge } from "@multica/ui/components/ui/badge";
 import { Checkbox } from "@multica/ui/components/ui/checkbox";
 import { agentListOptions } from "@multica/core/workspace/queries";
-import { TimezoneSelect } from "../../common/timezone-select";
+import { timezoneOptions } from "../../common/timezone-select";
+import { TimezonePicker } from "../../autopilots/components/pickers/timezone-picker";
 import { Input } from "@multica/ui/components/ui/input";
 import { Textarea } from "@multica/ui/components/ui/textarea";
 import { Button, buttonVariants } from "@multica/ui/components/ui/button";
@@ -135,6 +136,8 @@ export function NotificationsTab() {
   });
 
   const preferences = data?.preferences ?? {};
+  const reportTimezone = preferences.daily_report_timezone ?? "Europe/Berlin";
+  const reportTimezones = useMemo(() => timezoneOptions(reportTimezone), [reportTimezone]);
   const [emailAddress, setEmailAddress] = usePreferenceDraft(preferences.email_address ?? "");
   const [reportInstructions, setReportInstructions] = usePreferenceDraft(preferences.daily_report_instructions ?? "");
   const [reportTime, setReportTime] = usePreferenceDraft(preferences.daily_report_time ?? "18:00");
@@ -627,11 +630,12 @@ export function NotificationsTab() {
             label={t(($) => $.notifications.daily_report.timezone)}
             description={t(($) => $.notifications.daily_report.timezone_description)}
           >
-            <TimezoneSelect
-              value={preferences.daily_report_timezone ?? "Europe/Berlin"}
-              browserSuffix={t(($) => $.preferences.timezone.browser_suffix)}
-              triggerClassName="w-56"
-              onValueChange={(value) => savePreference("daily_report_timezone", value)}
+            <TimezonePicker
+              value={reportTimezone}
+              options={reportTimezones}
+              ariaLabel={t(($) => $.notifications.daily_report.timezone)}
+              className="w-56"
+              onChange={(value) => savePreference("daily_report_timezone", value)}
             />
           </SettingsRow>
           <SettingsRow
