@@ -939,6 +939,11 @@ func main() {
 	})); err != nil {
 		slog.Error("scheduler: register delegated failure recovery", "error", err)
 	}
+	if h.NotificationDelivery != nil {
+		if err := schedulerMgr.Register(scheduler.NotificationDeliveryJob(h.NotificationDelivery)); err != nil {
+			slog.Error("scheduler: failed to register notification delivery job", "error", err)
+		}
+	}
 	go func() {
 		_ = schedulerMgr.Run(sweepCtx)
 	}()

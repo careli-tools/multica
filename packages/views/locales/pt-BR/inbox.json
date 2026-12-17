@@ -108,6 +108,7 @@
     "task_failed": "Execução falhou",
     "agent_blocked": "Agente bloqueado",
     "agent_completed": "Agente concluiu",
+    "daily_report": "Relatório diário",
     "reaction_added": "Reagiu",
     "quick_create_done": "Criada com agente",
     "quick_create_failed": "Falha ao criar com agente",
