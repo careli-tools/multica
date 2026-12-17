@@ -1,0 +1,15 @@
+**
+!apps/
+!apps/web/
+!apps/web/.next/
+!apps/web/.next/standalone/
+!apps/web/.next/standalone/**
+!apps/web/.next/static/
+!apps/web/.next/static/**
+!apps/web/public/
+!apps/web/public/**
+!LICENSE
+!NOTICE
+!packages/
+!packages/ee/
+!packages/ee/LICENSE
